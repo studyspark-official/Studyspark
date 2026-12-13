@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free, simple study tools and practical learning tips for students.">
+<title>StudySpark — Make Study Time Count</title>
+<style>
+:root{--ink:#17233b;--muted:#61708a;--bg:#f5f7fc;--card:#fff;--blue:#365cf5;--mint:#dff8ef;--line:#e5eaf3}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1080px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:850;font-size:1.2rem;letter-spacing:-.04em}.logo span{color:var(--blue)}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.93rem}
+main{max-width:1080px;margin:auto;padding:34px 22px 70px}
+.hero{padding:48px 34px;border-radius:26px;background:linear-gradient(120deg,#eaf0ff,#e9fbf4);display:grid;grid-template-columns:1.4fr .8fr;gap:24px;align-items:center}
+.eyebrow{color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:.75rem}
+h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.05;letter-spacing:-.055em;margin:12px 0}
+p{color:var(--muted)}.hero p{font-size:1.08rem;max-width:560px}
+.btn{display:inline-block;border:0;border-radius:12px;padding:12px 17px;background:var(--blue);color:#fff;text-decoration:none;font-weight:750;cursor:pointer}
+.hero-art{font-size:6rem;text-align:center;filter:drop-shadow(0 12px 14px #9bb0d855)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:42px 0 16px}
+h2{font-size:1.65rem;letter-spacing:-.04em;margin:0}.section-head p{margin:4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 6px 22px #17233b08}
+.card .emoji{font-size:1.8rem}.card h3{margin:9px 0 4px}.card p{margin:0 0 14px;font-size:.94rem}
+.tool{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+input,textarea{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:100%;background:#fff;color:var(--ink)}
+#task{flex:1;min-width:180px}button.secondary{background:#edf1ff;color:var(--blue);border:0;border-radius:10px;padding:10px 13px;font-weight:700;cursor:pointer}
+ul{padding-left:21px;color:var(--muted)}li{margin:7px 0}
+.timer{text-align:center;background:#17233b;color:#fff;border-radius:18px;padding:24px}
+.timer p{color:#d1d9eb}.time{font-size:3rem;font-weight:850;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.timer button{margin:4px}
+.note{font-size:.84rem;color:var(--muted);background:#fff;border:1px dashed #cbd5e5;border-radius:14px;padding:14px;margin-top:22px}
+footer{background:#fff;border-top:1px solid var(--line);padding:25px 22px;color:var(--muted);text-align:center;font-size:.9rem}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:32px 24px}.hero-art{display:none}.grid{grid-template-columns:1fr}.nav{align-items:flex-start}nav a{margin-left:10px}.section-head{display:block}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="logo">Study<span>Spark</span> ✦</div><nav><a href="#tools">Tools</a><a href="#tips">Study tips</a><a href="#about">About</a></nav></div></header>
+<main>
+<section class="hero">
+ <div><div class="eyebrow">Small steps. Strong results.</div><h1>Make study time <span style="color:#365cf5">count.</span></h1>
+ <p>Simple, free tools to help students plan tasks, focus for a little while, and build better study habits—one session at a time.</p>
+ <a class="btn" href="#tools">Try the free tools →</a></div>
+ <div class="hero-art" aria-hidden="true">📚✨</div>
+</section>
+<div class="section-head" id="tools"><div><h2>Free student tools</h2><p>Useful little helpers you can use right in your browser.</p></div></div>
+<section class="grid">
+ <article class="card"><div class="emoji">📝</div><h3>Quick task list</h3><p>Write down what you need to finish and tick it off as you go.</p>
+  <div class="tool"><input id="task" placeholder="e.g. Review science notes" maxlength="90"><button class="btn" id="add">Add</button></div><ul id="tasks"><li>Your first task can go here.</li></ul>
+ </article>
+ <article class="card"><div class="emoji">⏱️</div><h3>Focus timer</h3><p>Try a short 25-minute focus session, then take a break.</p>
+  <div class="timer"><div class="time" id="clock">25:00</div><p id="timerStatus">Ready when you are.</p><button class="btn" id="start">Start</button><button class="secondary" id="reset">Reset</button></div>
+ </article>
+ <article class="card"><div class="emoji">🧠</div><h3>Active recall</h3><p>Instead of only rereading, close your notes and try to explain the topic from memory.</p>
+  <ul><li>Write 3 questions.</li><li>Answer without looking.</li><li>Check what you missed.</li></ul>
+ </article>
+</section>
+<div class="section-head" id="tips"><div><h2>Three study habits worth trying</h2><p>Keep it realistic. Consistency beats cramming.</p></div></div>
+<section class="grid">
+ <article class="card"><div class="emoji">🎯</div><h3>Choose one goal</h3><p>Pick one small task before you begin. A clear target makes it easier to start.</p></article>
+ <article class="card"><div class="emoji">🌿</div><h3>Take real breaks</h3><p>Stand up, stretch gently, drink water, and give your attention a rest.</p></article>
+ <article class="card"><div class="emoji">🔁</div><h3>Review later</h3><p>Briefly revisit what you learned tomorrow and again later in the week.</p></article>
+</section>
+<div class="note" id="about"><strong>About StudySpark:</strong> A student-friendly project with free study helpers. It is not affiliated with any school. Always follow your teacher's instructions and use the tools in a way that works for you.</div>
+</main>
+<footer>Made to help learning feel a little easier. <span id="year"></span> StudySpark.</footer>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+const taskInput=document.getElementById('task'), tasks=document.getElementById('tasks');
+document.getElementById('add').addEventListener('click', addTask);
+taskInput.addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});
+function addTask(){const value=taskInput.value.trim();if(!value)return;if(tasks.children.length===1&&tasks.textContent.includes('Your first task'))tasks.innerHTML='';const li=document.createElement('li');const label=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.style.marginRight='8px';cb.addEventListener('change',()=>{label.style.textDecoration=cb.checked?'line-through':'none';label.style.opacity=cb.checked?'.55':'1'});label.append(cb,document.createTextNode(value));li.append(label);tasks.append(li);taskInput.value='';}
+let remaining=1500, interval=null;
+const clock=document.getElementById('clock'), status=document.getElementById('timerStatus'), start=document.getElementById('start');
+function draw(){clock.textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}
+start.addEventListener('click',()=>{if(interval){clearInterval(interval);interval=null;start.textContent='Resume';status.textContent='Paused.';return;}start.textContent='Pause';status.textContent='Focus time!';interval=setInterval(()=>{remaining--;draw();if(remaining<=0){clearInterval(interval);interval=null;start.textContent='Start again';status.textContent='Session complete—take a break!';remaining=1500;}},1000)});
+document.getElementById('reset').addEventListener('click',()=>{clearInterval(interval);interval=null;remaining=1500;draw();start.textContent='Start';status.textContent='Ready when you are.'});
+</script>
+</body></html>
